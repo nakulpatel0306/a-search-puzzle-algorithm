@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A* sliding puzzle solver</title>
+  <meta name="description" content="Shuffle an 8 or 15 puzzle and watch A* solve it with three heuristics, side by side.">
+  <meta name="theme-color" content="#1f4fbf">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>A* sliding puzzle solver</h1>
+      <p>A* tries the boards that look closest to solved first, scoring each one as moves made so far plus a guess at the moves left. The better the guess, the fewer boards it has to look at. Shuffle the puzzle, or slide tiles yourself, then solve it with all three guesses.</p>
+    </header>
+    <section class="stage" aria-label="Puzzle">
+      <div class="sizes" role="group" aria-label="Puzzle size">
+        <button type="button" data-size="3" aria-pressed="true">8 puzzle</button>
+        <button type="button" data-size="4" aria-pressed="false">15 puzzle</button>
+      </div>
+      <div class="frame">
+        <div class="board" id="board"></div>
+      </div>
+      <div class="actions">
+        <button type="button" id="shuffle">Shuffle</button>
+        <button type="button" id="solve" class="primary">Solve</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+
+      <ol class="heuristics" id="heuristics">
+        <li data-key="misplaced">
+          <div class="row-head"><h2>Misplaced tiles</h2><button type="button" class="play" disabled>Play</button></div>
+          <p>Counts the tiles that aren't where they belong.</p>
+          <div class="bar"><span></span></div>
+          <p class="result">Not run yet</p>
+        </li>
+        <li data-key="manhattan">
+          <div class="row-head"><h2>Manhattan distance</h2><button type="button" class="play" disabled>Play</button></div>
+          <p>Adds up how many rows and columns each tile is from home.</p>
+          <div class="bar"><span></span></div>
+          <p class="result">Not run yet</p>
+        </li>
+        <li data-key="conflict">
+          <div class="row-head"><h2>Linear conflict</h2><button type="button" class="play" disabled>Play</button></div>
+          <p>Manhattan distance, plus 2 for each pair of tiles in their home row or column that sit in the wrong order and must pass each other.</p>
+          <div class="bar"><span></span></div>
+          <p class="result">Not run yet</p>
+        </li>
+      </ol>
+
+      <p class="note">The bars show nodes expanded: every board A* added to its queue on the way to the answer. This is the search from <a href="https://github.com/nakulpatel0306/a-search-puzzle-algorithm">a-search-puzzle-algorithm</a>, ported from Python to run in your browser.</p>
+    </section>
+  </main>
+</body>
+</html>
